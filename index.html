@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Jordan Rule builds usable, reliable, and scalable AI/ML systems, with current work in diffusion hardware economics and dependently typed world models."
+    />
+    <link rel="canonical" href="https://jordanrule.github.io/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Jordan Rule" />
+    <meta
+      property="og:description"
+      content="Selected work in applied machine learning, formal verification, and mathematical approaches to reliable systems."
+    />
+    <meta property="og:url" content="https://jordanrule.github.io/" />
+    <meta property="og:image" content="https://jordanrule.github.io/jordanrule.png" />
+    <title>Jordan Rule</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #171717;
+        --muted: #5e5e5e;
+        --rule: #dedede;
+        --link: #244a68;
+        --measure: 74ch;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.72;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.16em;
+      }
+
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 1;
+        padding: 0.4rem 0.7rem;
+        transform: translateY(-180%);
+        background: #fff;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .page {
+        display: grid;
+        grid-template-columns: 210px minmax(0, var(--measure));
+        align-items: start;
+        gap: clamp(2.5rem, 7vw, 6rem);
+        width: min(1120px, calc(100% - 3rem));
+        margin: 0 auto;
+        padding: 3.5rem 0 5rem;
+      }
+
+      .profile {
+        position: sticky;
+        top: 2.5rem;
+      }
+
+      .profile h1 {
+        margin: 0 0 1rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.75rem;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+
+      .portrait {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--rule);
+      }
+
+      .location {
+        margin: 0.8rem 0 1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .links {
+        display: grid;
+        justify-items: start;
+        gap: 0.25rem;
+        font-size: 0.9rem;
+      }
+
+      .links a {
+        color: var(--muted);
+      }
+
+      main {
+        min-width: 0;
+      }
+
+      .lead {
+        max-width: var(--measure);
+        margin: 0 0 2.2rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+        line-height: 1.62;
+      }
+
+      section {
+        max-width: var(--measure);
+        margin-top: 2.5rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid var(--rule);
+      }
+
+      h2 {
+        margin: 0 0 1rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.55rem;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1.3;
+      }
+
+      h3 {
+        margin: 1.7rem 0 0.45rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      p + p {
+        margin-top: 1rem;
+      }
+
+      .highlights {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      .highlights li {
+        padding-left: 0.2rem;
+      }
+
+      .highlights li + li {
+        margin-top: 0.55rem;
+      }
+
+      .project-note {
+        color: var(--muted);
+      }
+
+      .project-links {
+        margin-top: 0.75rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .project-links a {
+        white-space: nowrap;
+      }
+
+      .evidence {
+        margin-top: 1.35rem;
+        padding: 1rem 1.1rem;
+        border-left: 2px solid #9aabb7;
+        background: #f7f8f8;
+        font-size: 0.94rem;
+      }
+
+      .evidence p + p {
+        margin-top: 0.7rem;
+      }
+
+      .label {
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.9em;
+      }
+
+      .bio p + p {
+        margin-top: 0.8rem;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          font-size: 16px;
+        }
+
+        .page {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2.5rem;
+          width: min(680px, calc(100% - 2.5rem));
+          padding: 2rem 0 3.5rem;
+        }
+
+        .profile {
+          position: static;
+        }
+
+        .profile h1 {
+          margin-bottom: 0.75rem;
+          font-size: 1.65rem;
+        }
+
+        .portrait {
+          width: min(190px, 52vw);
+        }
+
+        .location {
+          margin: 0.6rem 0 0.65rem;
+        }
+
+        .links {
+          grid-template-columns: repeat(3, max-content);
+          column-gap: 1rem;
+          font-size: 0.86rem;
+        }
+
+        .lead {
+          font-size: 1.22rem;
+        }
+
+        section {
+          margin-top: 2.1rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jordan Rule",
+        "url": "https://jordanrule.github.io/",
+        "image": "https://jordanrule.github.io/jordanrule.png",
+        "email": "jordanrule@gmail.com",
+        "sameAs": [
+          "https://github.com/jordanrule",
+          "https://linkedin.com/in/jrule"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page">
+      <aside class="profile" aria-label="Profile and contact links">
+        <h1>Jordan Rule</h1>
+        <img
+          class="portrait"
+          src="/jordanrule.png"
+          alt="Jordan Rule"
+          width="1236"
+          height="1388"
+        />
+        <p class="location">Austin, Texas</p>
+        <nav class="links" aria-label="Contact and profiles">
+          <a href="https://github.com/jordanrule">GitHub</a>
+          <a href="https://linkedin.com/in/jrule">LinkedIn</a>
+          <a href="mailto:jordanrule@gmail.com">Email</a>
+        </nav>
+      </aside>
+
+      <main id="main-content">
+        <p class="lead">
+          My work sits at the intersection of usable, reliable, and scalable
+          AI/ML systems. I build and maintain systems that bring modern
+          mathematical methods to domain-specific problems—and make them
+          measurable in production. I am motivated by turning promising ideas
+          into systems that teams can evaluate, operate, and trust.
+        </p>
+
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Selected professional highlights</h2>
+          <p>
+            Over 15 years, I have worked across machine learning, optimization,
+            and data platforms, translating research and quantitative methods
+            into production systems. A few outcomes:
+          </p>
+          <ul class="highlights">
+            <li>
+              Architected a shared ML feature platform serving more than
+              <strong>5 million daily inference requests</strong> and supporting
+              <strong>14+ engineers and data scientists</strong>.
+            </li>
+            <li>
+              Improved serving throughput by <strong>3×</strong> through
+              database-pooling and cache improvements.
+            </li>
+            <li>
+              Increased provider-routing coverage by <strong>15%</strong> with
+              value-based optimization under geographic and operational
+              constraints.
+            </li>
+            <li>
+              Led production recommendation and pricing work associated with
+              more than <strong>$50 million in annual revenue impact</strong>.
+            </li>
+            <li>
+              Built evaluation, canary-release, and quality-gating practices
+              that make model behavior and deployment risk more legible before
+              release.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="hardware-heading">
+          <p class="label">Ongoing project · hardware, formal methods, economics</p>
+          <h2 id="hardware-heading">
+            A measured case for specialized diffusion hardware
+          </h2>
+          <p>
+            This ongoing project explores the formal verification and economic
+            justification for a custom Stable Diffusion inference chip. The
+            central question is deliberately practical: can a small accelerator
+            deliver equivalent-quality images at a lower total cost than a GPU
+            once throughput, memory movement, power, utilization, and software
+            overhead are counted?
+          </p>
+          <p class="project-links">
+            <a href="https://turingops.ai/">Project overview</a> ·
+            <a href="https://x.com/turingops">Updates</a> ·
+            <a href="https://github.com/TuringCore/dpu">RTL, verification, and models</a>
+          </p>
+
+          <h3>Prove the small block before making the large claim</h3>
+          <p>
+            The current hardware artifact is a streaming signed-INT8
+            dot-product tile with saturating accumulation and valid/ready
+            handshakes. Its formal properties focus on the contracts that make
+            a hardware block safe to compose: accepted inputs match the
+            configured job length, zero-length jobs complete deterministically,
+            outputs agree with a reference model, and output data remains stable
+            under backpressure. Simulation and formal collateral are paired
+            with a synthesis and lint path; this is a verification foundation,
+            not yet a verified diffusion engine.
+          </p>
+
+          <h3>Make the workload and economics auditable</h3>
+          <p>
+            The repository includes an SDXL workload profiler and an analytical
+            roofline/economics model. A static 1024 × 1024 profile currently
+            emits <strong>1,841 inferred operations</strong> and estimates
+            <strong>6.76 trillion multiply-accumulates per UNet forward</strong>.
+            Those are scope estimates from a guessed, unfused graph—not
+            measured GPU performance—and the graph omits the text encoders and
+            VAE. Calling out that boundary is part of the result: an impressive
+            compute count is not evidence that the whole serving system will be
+            fast or cheap.
+          </p>
+          <div class="evidence">
+            <p>
+              <span class="label">Decision threshold, not a result</span>
+            </p>
+            <p>
+              The project sets a <strong>2×–5× cost-per-image advantage</strong>
+              at comparable quality and realistic utilization as a credible
+              path toward custom silicon. That advantage has not been measured.
+              GPU and FPGA runs, end-to-end quality comparisons, and
+              measurement-grounded cost inputs remain necessary before making
+              an ASIC case.
+            </p>
+          </div>
+          <p>
+            This is where numeracy does more than decorate a hardware thesis.
+            The model separates measured values from assumptions and relates
+            throughput to energy per image, amortized hardware cost, yield,
+            utilization, and data-center overhead. The decision metric is not
+            peak TOPS; it is the cost of a useful output under explicit quality
+            and operating constraints. If the measured numbers do not support
+            the architecture, the rational result is to stop or redesign before
+            tape-out.
+          </p>
+        </section>
+
+        <section aria-labelledby="world-model-heading">
+          <p class="label">Theoretical research · AI safety and type theory</p>
+          <h2 id="world-model-heading">
+            Dependently typed world models
+          </h2>
+          <p>
+            This work applies lessons from type theory to AI safety and
+            alignment, asking how dependent types might provide safety gates in
+            robotics systems during development and deployment. The theoretical
+            proposal is to make admissibility part of the type of a state and
+            its permitted next actions: a plan must carry evidence that its
+            preconditions have been met, rather than relying only on a
+            downstream guard to catch an invalid decision.
+          </p>
+          <p>
+            In the paper, partial observations must be shown compatible before
+            they can form an admissible world state; an action is then indexed
+            by that proof-carrying state. This makes provenance, uncertainty,
+            and abstention clearer design obligations for a robotics
+            implementation. It does not claim that a proof makes a learned
+            model empirically correct: the aim is narrower, to make the
+            assumptions and allowed uses of model outputs explicit and easier
+            to reason about.
+          </p>
+          <p>
+            This is conceptual work, not a deployed robotics stack. It explores
+            whether stronger development-time contracts can reduce the
+            support burden that dynamic typing places on engineering teams,
+            while giving safety-critical decisions a more inspectable
+            foundation.
+          </p>
+          <p class="project-links">
+            <a href="https://turingops.ai/world_model_paper.pdf">Read the paper</a>
+          </p>
+        </section>
+
+        <section class="bio" aria-labelledby="bio-heading">
+          <h2 id="bio-heading">A short biography</h2>
+          <p>
+            I grew up in London, England, and completed my undergraduate
+            studies at Rice University in computer science and managerial
+            studies. I serve on Rice’s engineering alumni committee. I later
+            earned an M.S. in Financial Mathematics at the University of
+            Chicago.
+          </p>
+          <p>
+            The M.S. introduced me to set theory and deepened my interest in
+            category theory and homotopy type theory—the mathematical languages
+            I return to when thinking about structure, composition, and proof.
+          </p>
+          <p>
+            I spent time in New York working in risk management before moving
+            to Austin. Austin is home now, where I live with my wife and our
+            two children.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
