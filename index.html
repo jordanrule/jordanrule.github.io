@@ -153,14 +153,6 @@
         line-height: 1.3;
       }
 
-      h3 {
-        margin: 1.7rem 0 0.45rem;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.15rem;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-
       p {
         margin: 0;
       }
@@ -194,18 +186,6 @@
 
       .project-links a {
         white-space: nowrap;
-      }
-
-      .evidence {
-        margin-top: 1.35rem;
-        padding: 1rem 1.1rem;
-        border-left: 2px solid #9aabb7;
-        background: #f7f8f8;
-        font-size: 0.94rem;
-      }
-
-      .evidence p + p {
-        margin-top: 0.7rem;
       }
 
       .label {
@@ -330,11 +310,12 @@
             <li>
               Architected a shared ML feature platform serving more than
               <strong>5 million daily inference requests</strong> and supporting
-              <strong>14+ engineers and data scientists</strong>.
+              <strong>25+ engineers and data scientists</strong>.
             </li>
             <li>
-              Improved serving throughput by <strong>3×</strong> through
-              database-pooling and cache improvements.
+              Improved serving and throughput across heterogeneous system
+              topologies through network-, database-, and cache-level
+              optimizations.
             </li>
             <li>
               Increased provider-routing coverage by <strong>15%</strong> with
@@ -372,53 +353,30 @@
             <a href="https://github.com/TuringCore/dpu">RTL, verification, and models</a>
           </p>
 
-          <h3>Prove the small block before making the large claim</h3>
           <p>
-            The current hardware artifact is a streaming signed-INT8
-            dot-product tile with saturating accumulation and valid/ready
-            handshakes. Its formal properties focus on the contracts that make
-            a hardware block safe to compose: accepted inputs match the
-            configured job length, zero-length jobs complete deterministically,
-            outputs agree with a reference model, and output data remains stable
-            under backpressure. Simulation and formal collateral are paired
-            with a synthesis and lint path; this is a verification foundation,
-            not yet a verified diffusion engine.
+            The hardware foundation is a streaming signed-INT8 dot-product
+            tile with saturating accumulation and valid/ready handshakes.
+            Formal properties check job length, deterministic zero-length
+            completion, agreement with a reference model, and stable output
+            under backpressure. Simulation, formal collateral, synthesis, and
+            lint make these contracts testable as the design evolves; this is
+            a verification foundation, not yet a verified diffusion engine.
           </p>
-
-          <h3>Make the workload and economics auditable</h3>
           <p>
-            The repository includes an SDXL workload profiler and an analytical
-            roofline/economics model. A static 1024 × 1024 profile currently
-            emits <strong>1,841 inferred operations</strong> and estimates
-            <strong>6.76 trillion multiply-accumulates per UNet forward</strong>.
-            Those are scope estimates from a guessed, unfused graph—not
-            measured GPU performance—and the graph omits the text encoders and
-            VAE. Calling out that boundary is part of the result: an impressive
-            compute count is not evidence that the whole serving system will be
-            fast or cheap.
-          </p>
-          <div class="evidence">
-            <p>
-              <span class="label">Decision threshold, not a result</span>
-            </p>
-            <p>
-              The project sets a <strong>2×–5× cost-per-image advantage</strong>
-              at comparable quality and realistic utilization as a credible
-              path toward custom silicon. That advantage has not been measured.
-              GPU and FPGA runs, end-to-end quality comparisons, and
-              measurement-grounded cost inputs remain necessary before making
-              an ASIC case.
-            </p>
-          </div>
-          <p>
-            This is where numeracy does more than decorate a hardware thesis.
-            The model separates measured values from assumptions and relates
-            throughput to energy per image, amortized hardware cost, yield,
-            utilization, and data-center overhead. The decision metric is not
-            peak TOPS; it is the cost of a useful output under explicit quality
-            and operating constraints. If the measured numbers do not support
-            the architecture, the rational result is to stop or redesign before
-            tape-out.
+            An SDXL profiler and analytical roofline/economics model help
+            scope what to measure. A static 1024 × 1024 profile estimates
+            <strong>1,841 operations</strong> and
+            <strong>6.76 trillion multiply-accumulates per UNet forward</strong>
+            from a guessed, unfused graph that omits the text encoders and VAE;
+            these are not measured performance results. The model instead
+            frames the evidence still needed: compare quality, throughput,
+            energy per image, utilization, and total cost on equivalent
+            workloads. A <strong>2×–5× cost-per-image advantage</strong> is a
+            project target, not a demonstrated result; GPU and FPGA
+            measurements are needed before the numbers can justify custom
+            silicon. This is numeracy in service of an engineering decision:
+            if realistic measurements do not support the architecture, stop or
+            redesign before tape-out.
           </p>
         </section>
 
