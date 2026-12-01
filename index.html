@@ -294,10 +294,9 @@
       <main id="main-content">
         <p class="lead">
           My work sits at the intersection of usable, reliable, and scalable
-          AI/ML systems. I build and maintain systems that bring modern
-          mathematical methods to domain-specific problems—and make them
-          measurable in production. I am motivated by turning promising ideas
-          into systems that teams can evaluate, operate, and trust.
+          AI/ML systems. I use mathematical and quantitative reasoning to turn
+          domain-specific ideas into systems teams can evaluate, operate, and
+          trust—and whose costs, limits, and outcomes are visible in practice.
         </p>
 
         <section aria-labelledby="summary-heading">
@@ -310,28 +309,28 @@
           <ul class="highlights">
             <li>
               Architected a shared ML feature and inference platform serving more than
-              <strong>5 million daily inference requests</strong> and supporting
-              <strong>25+ engineers and data scientists</strong>.
+              <em>5 million daily inference requests</em> and supporting
+              <em>25+ engineers and data scientists</em>.
             </li>
             <li>
-              Improved serving and throughput <strong>by 2–10×</strong> across
+              Improved serving and throughput <em>by 2–10×</em> across
               heterogeneous system topologies through network, database, and
               cache-level optimizations.
             </li>
             <li>
               Designed and developed a production LLM classification
               methodology to detect medical conditions in clinical notes,
-              serving more than <strong>one-third of Americans</strong> and
-              processing over <strong>10 million documents per day</strong>.
+              serving more than <em>one-third of Americans</em> and
+              processing over <em>10 million documents per day</em>.
             </li>
             <li>
-              Increased provider-routing coverage by <strong>15%</strong> with
+              Increased provider-routing coverage by <em>15%</em> with
               value-based optimization under geographic and operational
               constraints.
             </li>
             <li>
               Led production recommendation and pricing work associated with
-              more than <strong>$50 million in annual revenue impact</strong>.
+              more than <em>$50 million in annual revenue impact</em>.
             </li>
             <li>
               Built evaluation, canary-release, and quality-gating practices
@@ -342,17 +341,18 @@
         </section>
 
         <section aria-labelledby="hardware-heading">
-          <p class="label">Ongoing project · hardware, formal methods, economics</p>
+          <p class="label">Ongoing project · reliability and product economics</p>
           <h2 id="hardware-heading">
-            A measured case for specialized diffusion hardware
+            The utility of formal verification
           </h2>
           <p>
-            This ongoing project explores the formal verification and economic
-            justification for a custom Stable Diffusion inference chip. The
-            central question is deliberately practical: can a small accelerator
-            deliver equivalent-quality images at a lower total cost than a GPU
-            once throughput, memory movement, power, utilization, and software
-            overhead are counted?
+            This project asks whether a purpose-built chip could make image
+            generation more economical without compromising useful output. The
+            answer depends on more than raw speed: it requires understanding
+            image quality, operating costs, power, memory movement, and how
+            consistently the system is used. Formal verification helps make
+            the hardware's expected behavior explicit before those economics
+            are used to justify a larger investment.
           </p>
           <p class="project-links">
             <a href="https://turingops.ai/">Project overview</a> ·
@@ -361,29 +361,26 @@
           </p>
 
           <p>
-            The hardware foundation is a streaming signed-INT8 dot-product
-            tile with saturating accumulation and valid/ready handshakes.
-            Formal properties check job length, deterministic zero-length
-            completion, agreement with a reference model, and stable output
-            under backpressure. Simulation, formal collateral, synthesis, and
-            lint make these contracts testable as the design evolves; this is
-            a verification foundation, not yet a verified diffusion engine.
+            The current hardware work starts with a small arithmetic unit and
+            checks that it behaves predictably: it processes the requested
+            amount of data, returns the expected result, and holds that result
+            steady until it can be accepted. These checks help catch mistakes
+            early, when they are cheaper to fix. They are a foundation for
+            future accelerator work, not evidence that a complete diffusion
+            chip has been built or verified.
           </p>
           <p>
-            An SDXL profiler and analytical roofline/economics model help
-            scope what to measure. A static 1024 × 1024 profile estimates
-            <strong>1,841 operations</strong> and
-            <strong>6.76 trillion multiply-accumulates per UNet forward</strong>
-            from a guessed, unfused graph that omits the text encoders and VAE;
-            these are not measured performance results. The model instead
-            frames the evidence still needed: compare quality, throughput,
-            energy per image, utilization, and total cost on equivalent
-            workloads. A <strong>2×–5× cost-per-image advantage</strong> is a
-            project target, not a demonstrated result; GPU and FPGA
-            measurements are needed before the numbers can justify custom
-            silicon. This is numeracy in service of an engineering decision:
-            if realistic measurements do not support the architecture, stop or
-            redesign before tape-out.
+            A workload model provides an initial estimate of the computation
+            involved in generating a 1024 × 1024 image: about 1,841 modeled
+            operations and 6.76 trillion arithmetic steps for one part of the
+            model. These figures come from an incomplete software estimate,
+            not a measurement of a running chip; other parts of image
+            generation are not included. Their value is to help shape a fair
+            test: compare systems doing the same work, then account for image
+            quality, speed, energy, utilization, and total cost. A 2×–5×
+            reduction in cost per image is a target, not a result. Measured
+            GPU and FPGA runs must establish whether that opportunity is real
+            before custom silicon makes economic sense.
           </p>
         </section>
 
@@ -395,28 +392,28 @@
           <p>
             This work applies lessons from type theory to AI safety and
             alignment, asking how dependent types might provide safety gates in
-            robotics systems during development and deployment. The theoretical
-            proposal is to make admissibility part of the type of a state and
-            its permitted next actions: a plan must carry evidence that its
-            preconditions have been met, rather than relying only on a
-            downstream guard to catch an invalid decision.
+            robotics systems during development and deployment. The central
+            idea is to make the reasons an action is allowed part of the
+            system's design: before a robot can act on a model's description
+            of the world, the relevant conditions and evidence must be made
+            explicit. This aims to make safety decisions more transparent,
+            rather than leaving their rationale hidden in changing runtime
+            behavior.
           </p>
           <p>
-            In the paper, partial observations must be shown compatible before
-            they can form an admissible world state; an action is then indexed
-            by that proof-carrying state. This makes provenance, uncertainty,
-            and abstention clearer design obligations for a robotics
-            implementation. It does not claim that a proof makes a learned
-            model empirically correct: the aim is narrower, to make the
-            assumptions and allowed uses of model outputs explicit and easier
-            to reason about.
+            In the paper, information from different observations must be
+            checked for consistency before it can support a plan. The design
+            records what evidence a decision depends on and where that
+            evidence came from. A proof cannot guarantee that a learned model
+            is right about the real world; it can make the assumptions behind
+            a decision visible and clarify when the system should pause rather
+            than act.
           </p>
           <p>
-            This is conceptual work, not a deployed robotics stack. It explores
-            whether stronger development-time contracts can reduce the
-            support burden that dynamic typing places on engineering teams,
-            while giving safety-critical decisions a more inspectable
-            foundation.
+            This is theoretical work, not a deployed robotics system. It
+            explores whether clearer contracts can reduce the support burden
+            of dynamic types for engineering teams while making safety-critical
+            behavior easier to inspect during development and deployment.
           </p>
           <p class="project-links">
             <a href="https://turingops.ai/world_model_paper.pdf">Read the paper</a>
