@@ -202,6 +202,34 @@
         white-space: nowrap;
       }
 
+      .media {
+        display: block;
+        margin-top: 1.5rem;
+        border: 1px solid var(--rule);
+      }
+
+      .media img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .media.video {
+        aspect-ratio: 16 / 9;
+      }
+
+      .media.video iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .media + .project-links {
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
       .label {
         color: var(--muted);
         font-size: 0.76rem;
@@ -416,6 +444,65 @@
           </p>
           <p class="project-links">
             <a href="https://turingops.ai/world_model_paper.pdf">Read the paper</a>
+          </p>
+        </section>
+
+        <section aria-labelledby="fun-heading">
+          <p class="label">Personal projects · games</p>
+          <h2 id="fun-heading">A little fun</h2>
+          <p>
+            Games have always been an important part of my life. Strategy
+            games have stayed with me the longest, especially StarCraft, which
+            I once played at a top-100 level in the world during the Brood War
+            era. Lately that love has become a way to connect with my daughter:
+            playing together, talking about what makes a game fun, and seeing
+            that sense of wonder through her eyes.
+          </p>
+
+          <div class="media video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/lvXEnQ0kyvQ"
+              title="Trailer for the real-time strategy and MOBA mobile game"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="project-links">
+            <a href="https://anthem.expo.app">Play it at anthem.expo.app</a> ·
+            <a href="https://www.youtube.com/watch?v=lvXEnQ0kyvQ">Watch the trailer on YouTube</a>
+          </p>
+          <p>
+            The first game is a mobile mashup of real-time strategy and MOBA,
+            shaped heavily by StarCraft. The idea is to keep what made RTS
+            matches compelling, such as scouting, timing and reading an
+            opponent, while fitting the decisions into short sessions and touch
+            controls. It doesn't try to recreate a full strategy game on a
+            phone; it asks which parts of that depth still matter when a match
+            lasts minutes and is played with one hand.
+          </p>
+
+          <a class="media" href="https://dragon.expo.app">
+            <img
+              src="/dragonling.png"
+              alt="Dragonling title screen: pixel-art dragons on a grassy hill with a volcano and castle, and New adventure and Continue buttons"
+              width="2532"
+              height="1170"
+              loading="lazy"
+            />
+          </a>
+          <p class="project-links">
+            <a href="https://dragon.expo.app">Play it at dragon.expo.app</a>
+          </p>
+          <p>
+            The second is a Zelda-inspired adventure for kids, meant to be one
+            of their first video games and engaging enough to play again. I
+            designed it with my seven-year-old daughter as her first game, and
+            every decision went through her, from the characters to how hard
+            the puzzles should be. The result is less a finished product than a
+            record of what a young player finds fun, fair and worth exploring,
+            built so that a child can get through it on their own.
           </p>
         </section>
 
